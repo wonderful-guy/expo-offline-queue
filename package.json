@@ -1,0 +1,98 @@
+{
+  "name": "expo-offline-queue",
+  "version": "0.1.0",
+  "description": "Persistent offline job queue for React Native and Expo. Every job gets an idempotency key at enqueue time and keeps it across retries and app restarts, so a payment is never applied twice.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "offline",
+    "queue",
+    "offline-first",
+    "idempotency",
+    "idempotency-key",
+    "retry",
+    "backoff",
+    "payments",
+    "asyncstorage",
+    "netinfo",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Roman Baranov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wonderful-guy/expo-offline-queue.git"
+  },
+  "homepage": "https://github.com/wonderful-guy/expo-offline-queue#readme",
+  "bugs": {
+    "url": "https://github.com/wonderful-guy/expo-offline-queue/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/react.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p examples",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
